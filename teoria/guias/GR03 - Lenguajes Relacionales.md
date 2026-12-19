@@ -182,11 +182,11 @@ SELECT * FROM Departamento INNER JOIN Localizaciones_Dpto USING (NumeroDpto);
 
 Un INNER JOIN **descarta** las tuplas sin pareja (o con nulos en los atributos de unión) → pérdida de información. Los OUTER JOIN la evitan **rellenando con NULL** donde no hay coincidencia:
 
-| Operación | Conserva todas las tuplas de… | SQL |
-|---|---|---|
-| **LEFT** ⟕ | la relación **izquierda** (R) | `R LEFT [OUTER] JOIN S` |
-| **RIGHT** ⟖ | la relación **derecha** (S) | `R RIGHT [OUTER] JOIN S` |
-| **FULL** ⟗ | **ambas** | `R FULL [OUTER] JOIN S` |
+| Operación   | Conserva todas las tuplas de… | SQL                      |
+| ----------- | ----------------------------- | ------------------------ |
+| **LEFT** ⟕  | la relación **izquierda** (R) | `R LEFT [OUTER] JOIN S`  |
+| **RIGHT** ⟖ | la relación **derecha** (S)   | `R RIGHT [OUTER] JOIN S` |
+| **FULL** ⟗  | **ambas**                     | `R FULL [OUTER] JOIN S`  |
 
 **Ejemplo**: listar **todos** los empleados y, si dirigen algo, el nombre del departamento:
 
@@ -295,16 +295,26 @@ donde D1 y D2 son **renombrados** (ρ) de Departamento — necesarios porque hac
 
 Antes del examen deberías poder responder sin dudar:
 
-- [ ] ¿Por qué se dice que el álgebra relacional es *cerrada* y qué permite eso?
-- [ ] ¿Qué diferencia hay entre σ (filas) y π (columnas)? ¿Cuál elimina duplicados y por qué?
-- [ ] ¿Por qué SQL trabaja con multiconjuntos y qué implica en `SELECT` sin `DISTINCT`?
-- [ ] ¿Qué exige la compatibilidad de tipos y qué operaciones la requieren?
-- [ ] ¿Por qué R − S ≠ S − R, mientras que ∪ e ∩ sí son conmutativas?
-- [ ] ¿Cómo se define un JOIN a partir de × y σ? ¿Qué distingue theta-join, equijoin y natural join?
-- [ ] ¿Cuándo necesitas un OUTER JOIN en lugar de un INNER JOIN? ¿Qué papel juegan los NULL?
-- [ ] ¿Qué tipo de consulta resuelve la división? (pista: "para **todos** los…")
-- [ ] ¿Qué diferencia hay entre COUNT(*) y COUNT(atributo)?
-- [ ] ¿Cómo se expresa una restricción de integridad referencial con π y ⊆ (o −)?
+- [ ] ==🟣¿Por qué se dice que el álgebra relacional es *cerrada* y qué permite eso?==
+ - **SOL:** Porque toda operación toma relaciones como entrada y da relaciones como salida. ==🔴Lo que== permite anidar o componer operaciones.
+- [ ] ==🟣¿Qué diferencia hay entre σ (filas) y π (columnas)? ¿Cuál elimina duplicados y por qué?==
+ - **SOL:** Sigma selecciona y filtra las tuplas completas, mientras que pi selecciona unos atributos concretos. La que elimina duplicados es pi, ya que al descartar columnas, algunas tuplas pueden tener los mismos valores en las columnas restantes.
+- [ ] ==🟣¿Por qué SQL trabaja con multiconjuntos y qué implica en `SELECT` sin `DISTINCT`?==
+- **SOL:** Porque es más eficiente y rápido que con conjuntos. Select no elimina duplicados a menos que uses distinct.
+- [ ] ==🟣¿Qué exige la compatibilidad de tipos y qué operaciones la requieren?
+- **SOL:** 
+- [ ] ==🟣¿Por qué R − S ≠ S − R, mientras que ∪ e ∩ sí son conmutativas?
+- **SOL:** Porque en la primera opción únicamente eliges lo que hay en R sin incluir lo que hay en S, mientras que en la segunda es al revés. La unión y la intersección son conmutativas porque el resultado es el mismo si lo haces por la izquierda que por la derecha.
+- [ ] ==🟣¿Cómo se define un JOIN a partir de × y σ? ¿Qué distingue theta-join, equijoin y natural join?
+- **SOL:** Un JOIN se define como la selección(sigma) del producto cartesiano de dos relaciones. Theta-join es el caso general, en equijoin el resultado repite columnas con valores idénticos y el natural join sí elimina la columna duplicada del resultado.==
+- [ ] ==🟣¿Cuándo necesitas un OUTER JOIN en lugar de un INNER JOIN? ¿Qué papel juegan los NULL?
+- **SOL:** El outer join se necesita cuando tienes que usar una tabla u otra de ambas relaciones. El inner join se usa cuando tienes que usar las tuplas que coinciden de ambas. Los NULL se usan para evitar las pérdidas de información rellenando con esto donde no hay coincidencia.
+- [ ] ==🟣¿Qué tipo de consulta resuelve la división? (pista: "para **todos** los…")
+- **SOL:** 
+- [ ] ==🟣¿Qué diferencia hay entre COUNT(*) y COUNT(atributo)?
+- **SOL:** COUNT( * ) cuenta todas las tuplas de la relación, mientras que COUNT(atrib.) cuenta únicamente los valores no NULL de ese atributo
+- [ ] ==🟣¿Cómo se expresa una restricción de integridad referencial con π y ⊆ (o −)?
+- **SOL:** pi(A) de R - pi(B) de S = 0
 
 ## 🎯 Chuleta final: del enunciado a la operación
 
